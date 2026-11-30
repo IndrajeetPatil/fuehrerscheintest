@@ -223,4 +223,4 @@ function useQuiz(options: QuizOptions): Quiz {
 }
 
 export { useQuiz };
-export type { ConfirmKind, QuizOptions, Quiz };
+export type { Quiz };

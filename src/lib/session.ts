@@ -292,4 +292,4 @@ export {
   endSession,
   nextStep,
 };
-export type { NextStep, NewSession, CheckOptions };
+export type { NextStep };
