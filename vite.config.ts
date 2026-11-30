@@ -364,6 +364,14 @@ export default defineConfig({
           "max-lines": "off",
         },
       },
+      {
+        // The stylelint config is a declarative list of the limits the
+        // stylesheet has today; naming each number would hide them.
+        files: ["stylelint.config.mjs"],
+        rules: {
+          "no-magic-numbers": "off",
+        },
+      },
     ],
   },
   plugins: [react(), tailwindcss()],

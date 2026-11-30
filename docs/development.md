@@ -47,7 +47,7 @@ with narrow exceptions explained next to their configuration.
 | Boundaries           | Zod schemas validate the catalogue, store inputs, IndexedDB documents, backup files and `localStorage` | —                                         |
 | Unit tests           | Vitest, shuffled order, coverage floors that only rise                                                 | `test-unit`                               |
 | Dead code and health | fallow: unused files, exports and dependencies, duplication, cyclomatic and cognitive ≤ 5, CRAP ≤ 21   | `fallow`                                  |
-| CSS                  | Project Wallace: maintainability ≥ 98, complexity 100                                                  | `css-quality`                             |
+| CSS                  | Stylelint with every [Project Wallace](https://github.com/projectwallace/stylelint-plugin) rule; see [CSS limits](#css-limits) | `css-quality`                             |
 | Python lint          | Ruff `ALL` with preview, mccabe ≤ 5, lazy imports required                                             | `lint-python`                             |
 | Python types         | ty with every rule; pyrefly 100% type coverage                                                         | `typecheck-python`, `typecoverage-python` |
 | Python tests         | pytest strict mode, warnings as errors                                                                 | `test-scripts`                            |
@@ -62,6 +62,28 @@ with narrow exceptions explained next to their configuration.
 
 `make ci` runs everything the pull-request workflows run except end-to-end
 tests, Lighthouse, and security, which have their own targets.
+
+### CSS limits
+
+`make css-quality` lints `src/**/*.css` with Stylelint and
+[`stylelint.config.mjs`](../stylelint.config.mjs), which turns on every rule of
+the Project Wallace plugin and fails on warnings. It lints the source
+stylesheet rather than the built bundle because `make qa` runs before the
+build, and the source has no hashed file names or generated utilities, so the
+limits are deterministic. The `css-quality` task name is the one the shared
+Frontend QA workflow calls.
+
+Each limit is the value the stylesheet has today, so any growth fails. Lower a
+limit when the CSS shrinks; raise one only with a reason. A few rules are
+different:
+
+| Rule                                                             | Setting                                                                                              |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Kinds the stylesheet does not use (gradient count, z-index, ...) | 1, the smallest value the plugin accepts                                                             |
+| `max-average-*` rules                                            | Rounded up to a whole number, the only values the plugin accepts                                     |
+| Ratios and average specificity                                   | Rounded to four decimal places, in the direction that still passes                                   |
+| `no-unused-custom-properties`                                    | Off: `@theme` tokens are used by Tailwind utilities in the TSX files, which the stylesheet cannot see |
+| `no-duplicate-custom-properties`                                 | Off: the `.dark` block redeclares every colour token on purpose                                      |
 
 ### Lighthouse
 

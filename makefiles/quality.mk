@@ -25,7 +25,7 @@ fallow: node_modules ## Unit tests with coverage, then dead code, duplication an
 	$(VP) run fallow
 
 .PHONY: css-quality
-css-quality: node_modules ## Check CSS maintainability and complexity
+css-quality: node_modules ## Lint CSS with Stylelint and every Project Wallace rule
 	$(VP) run css-quality
 
 .PHONY: format
