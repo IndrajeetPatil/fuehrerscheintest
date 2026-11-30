@@ -252,4 +252,4 @@ export {
   shuffle,
   weightedSample,
 };
-export type { PracticeOptions, Rng, Verdict };
+export type { Rng, Verdict };

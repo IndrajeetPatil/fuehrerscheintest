@@ -129,4 +129,4 @@ function weakest(
 }
 
 export { MASTERY_LABEL, masteryOf, needsReview, priority, weakest };
-export type { Mastery, Stats, WeakSpot };
+export type { Mastery, Stats };
