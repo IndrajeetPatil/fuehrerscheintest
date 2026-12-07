@@ -55,6 +55,7 @@ describe(weakest, () => {
       G002: statOf("0"),
       G003: statOf("11"),
     };
+
     expect(
       weakest(questions, stats, 5).map((spot) => spot.question.id),
     ).toStrictEqual(["G002", "G001"]);

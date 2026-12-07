@@ -30,6 +30,7 @@ describe(progressFigures, () => {
       }),
     );
     const figures = progressFigures(sessions, new Date(2026, 9, 31, 20));
+
     expect(figures).toMatchObject({
       averageRecent: "6.0",
       best: "3",

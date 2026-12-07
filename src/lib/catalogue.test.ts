@@ -19,6 +19,7 @@ describe("bundled question catalogue", () => {
   test("has enough questions in each section for several mock exams", () => {
     const basic = questions.filter((entry) => entry.section === "G");
     const classB = questions.filter((entry) => entry.section === "B");
+
     expect(basic.length).toBeGreaterThanOrEqual(EXAM.basic * 2);
     expect(classB.length).toBeGreaterThanOrEqual(EXAM.classB * 2);
   });

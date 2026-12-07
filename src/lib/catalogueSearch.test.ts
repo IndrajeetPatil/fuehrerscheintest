@@ -28,6 +28,7 @@ describe(searchCatalogue, () => {
       {},
       { query: "zebra crossing", mastery: "all" },
     );
+
     expect(german).toHaveLength(0);
     expect(ids("bremsflussigkeit")).toStrictEqual(["B011"]);
     expect(english.some((entry) => entry.de.q.includes("Zebrastreifen"))).toBe(
@@ -48,6 +49,7 @@ describe(searchCatalogue, () => {
 
   test("filters by mastery", () => {
     const stats = { G001: statOf("0") };
+
     expect(
       searchCatalogue(questions, stats, { query: "", mastery: "missed" }).map(
         (entry) => entry.id,

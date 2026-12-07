@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vite-plus/test";
 
-import { replaceProgress } from "./backup.ts";
 import {
   EMPTY_PROGRESS,
   ValidationError,
@@ -75,6 +74,7 @@ describe("progress", () => {
     const { progress, result } = updateSettings(EMPTY_PROGRESS, {
       examDate: "2026-11-11",
     });
+
     expect(result).toMatchObject({ examDate: "2026-11-11" });
     expect(
       updateSettings(progress, { showEnglish: false }).result,
@@ -104,6 +104,7 @@ describe("progress", () => {
       },
       now: at(9),
     });
+
     expect(finished.result).toMatchObject({
       correct: 1,
       answered: 2,
@@ -134,6 +135,7 @@ describe("progress", () => {
         now: at(3),
       },
     ]);
+
     expect(finishSession(next, { sessionId: id }).result).toMatchObject({
       answered: 2,
       correct: 1,
@@ -158,6 +160,7 @@ describe("progress", () => {
         input: answer("G007", chosen),
       })),
     );
+
     expect(stats(next)["G007"]).toMatchObject({ attempts: 6, recent: "01001" });
   });
 
@@ -166,6 +169,7 @@ describe("progress", () => {
     const call = (chosen: Choice): boolean =>
       recordAnswer(progress, { sessionId: id, input: answer("G001", chosen) })
         .result;
+
     expect(call(rightOf("G001"))).toBe(true);
     expect(call(wrongOf("G001"))).toBe(false);
     expect(call([0])).toBe(false);
@@ -179,6 +183,7 @@ describe("progress", () => {
     { name: "a malformed body", input: { questionId: 7 } },
   ])("rejects $name", ({ input }) => {
     const { progress, id } = opened(PRACTICE_START);
+
     expect(() => recordAnswer(progress, { sessionId: id, input })).toThrow(
       ValidationError,
     );
@@ -195,6 +200,7 @@ describe("progress", () => {
 
   test("rejects a batch with one bad answer and changes nothing", () => {
     const { progress, id } = opened(EXAM_START);
+
     expect(() =>
       finishSession(progress, {
         sessionId: id,
@@ -209,13 +215,16 @@ describe("progress", () => {
 
   test("deletes an empty abandoned session but closes one with answers", () => {
     const empty = opened(EXAM_START);
+
     expect(discardSession(empty.progress, empty.id).sessions).toStrictEqual([]);
+
     const { progress, id } = opened(PRACTICE_START);
     const used = discardSession(
       answered(progress, [{ sessionId: id, input: answer("G001", [0]) }]),
       id,
       at(30),
     );
+
     expect(sessions(used)).toMatchObject([{ answered: 1, durationMs: 30_000 }]);
     expect(discardSession(used, id, at(60))).toStrictEqual(used);
   });
@@ -223,11 +232,14 @@ describe("progress", () => {
   test("numbers sessions and answers after the highest id", () => {
     const first = opened(PRACTICE_START);
     const second = startSession(first.progress, PRACTICE_START);
+
     expect(second.result).toBe(first.id + 1);
+
     const next = answered(second.progress, [
       { sessionId: first.id, input: answer("G001", [0]) },
       { sessionId: second.result, input: answer("G002", [0]) },
     ]);
+
     expect(next.answers.map((entry) => entry.id)).toStrictEqual([1, 2]);
   });
 
@@ -239,6 +251,7 @@ describe("progress", () => {
         sessionId: started.result,
       }));
     }
+
     expect(sessions(progress).map((session) => session.id)).toStrictEqual([
       2, 1,
     ]);
@@ -251,40 +264,11 @@ describe("progress", () => {
       "stats",
     ]);
   });
-});
-
-describe("replacing progress", () => {
-  test("never reuses a session id after a reset", () => {
-    const { progress, id } = opened(PRACTICE_START);
-    const reset = replaceProgress(progress, EMPTY_PROGRESS, at(5));
-    const next = startSession(reset, PRACTICE_START);
-    expect(next.result).toBe(id + 1);
-    expect(() =>
-      recordAnswer(next.progress, {
-        sessionId: id,
-        input: answer("G001", [0]),
-      }),
-    ).toThrow(/unknown session/u);
-  });
-
-  test("continues after the imported ids and closes imported open sessions", () => {
-    const local = opened(PRACTICE_START);
-    let imported = EMPTY_PROGRESS;
-    for (const second of [1, 2, 3]) {
-      ({ progress: imported } = startSession(imported, EXAM_START, at(second)));
-    }
-    imported = answered(imported, [
-      { sessionId: 3, input: answer("G001", [0]) },
-    ]);
-    const replaced = replaceProgress(local.progress, imported, at(9));
-    expect(replaced.sessions.map((session) => session.id)).toStrictEqual([3]);
-    expect(replaced.sessions[0]?.finishedAt).toBe(at(9).toISOString());
-    expect(startSession(replaced, PRACTICE_START).result).toBe(4);
-  });
 
   test("counts from the highest id in documents written before the counter", () => {
     const { progress } = opened(PRACTICE_START);
     const { nextSessionId: _dropped, ...older } = progress;
+
     expect(startSession(older, PRACTICE_START).result).toBe(2);
   });
 });

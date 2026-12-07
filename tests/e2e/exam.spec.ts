@@ -27,14 +27,18 @@ async function answerEveryQuestion(
 test("runs a mock exam from start to result", async ({ page }) => {
   await openDashboard(page);
   await page.getByRole("button", { name: "Start mock exam" }).click();
+
   await expect(page.getByRole("timer")).toBeVisible();
   await expect(page.getByText("Frage 1 von 30")).toBeVisible();
+
   await expectAccessible(page);
 
   await answerEveryQuestion(page, 2);
 
   const dialog = page.getByRole("dialog");
+
   await expect(dialog).toContainText("30 of 30 questions answered, 1 flagged");
+
   await expectAccessible(page);
   await dialog.getByRole("button", { name: "Abgeben · Submit" }).click();
 
@@ -44,9 +48,11 @@ test("runs a mock exam from start to result", async ({ page }) => {
   await expect(
     page.getByText(/Bestanden · Passed|Nicht bestanden · Not passed/u),
   ).toBeVisible();
+
   await expectAccessible(page);
 
   await page.getByRole("link", { name: "Übersicht", exact: true }).click();
+
   await expect(
     page.getByRole("heading", { name: "Verlauf · Session history" }),
   ).toBeVisible();
@@ -60,7 +66,9 @@ test("shows wrong answers in English with the English column hidden", async ({
 }) => {
   await openDashboard(page, { showEnglish: false });
   await page.getByRole("button", { name: "Start mock exam" }).click();
+
   await expect(page.getByText("Frage 1 von 30")).toBeVisible();
+
   await answerEveryQuestion(page);
   await page
     .getByRole("dialog")
@@ -72,7 +80,9 @@ test("shows wrong answers in English with the English column hidden", async ({
     "Ihre Auswahl · Your selection",
   ]) {
     const group = page.getByText(caption).first().locator("..");
+
     await expect(group.locator('[lang="en"]').first()).toBeVisible();
   }
+
   await expect(page.getByText("English", { exact: true })).toHaveCount(0);
 });

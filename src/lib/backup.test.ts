@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
 
-import { fromBackup, toBackup } from "./backup.ts";
+import { fromBackup, replaceProgress, toBackup } from "./backup.ts";
 import {
   EMPTY_PROGRESS,
   ValidationError,
@@ -53,6 +53,7 @@ function edited(edit: (answer: Progress["answers"][number]) => void): Backup {
 test("round-trips a backup through JSON", () => {
   const original = sample();
   const backup = toBackup(original, AT);
+
   expect(backup).toMatchObject({
     app: "fuehrerscheintest",
     exportedAt: AT.toISOString(),
@@ -65,6 +66,7 @@ test("judges imported answers again instead of trusting the file", () => {
     answer.chosen = wrongOf("G001");
     answer.correct = true;
   });
+
   expect(fromBackup(tampered).answers[0]?.correct).toBe(false);
 });
 
@@ -83,4 +85,59 @@ test.each([
   },
 ])("rejects $name", ({ value }) => {
   expect(() => fromBackup(value)).toThrow(ValidationError);
+});
+
+test("never reuses a session id after a reset", () => {
+  const started = startSession(
+    EMPTY_PROGRESS,
+    { mode: "practice", focus: "smart", questionCount: 2 },
+    AT,
+  );
+  const reset = replaceProgress(started.progress, EMPTY_PROGRESS, AT);
+  const next = startSession(reset, {
+    mode: "practice",
+    focus: "smart",
+    questionCount: 2,
+  });
+
+  expect(next.result).toBe(started.result + 1);
+  expect(() =>
+    recordAnswer(next.progress, {
+      sessionId: started.result,
+      input: { questionId: "G001", position: 0, chosen: [0], timeMs: 1 },
+    }),
+  ).toThrow(/unknown session/u);
+});
+
+test("continues after the imported ids and closes imported open sessions", () => {
+  const local = startSession(
+    EMPTY_PROGRESS,
+    { mode: "practice", focus: "smart", questionCount: 2 },
+    AT,
+  );
+  let imported = EMPTY_PROGRESS;
+  for (const second of [1, 2, 3]) {
+    ({ progress: imported } = startSession(
+      imported,
+      { mode: "exam", focus: null, questionCount: 30 },
+      new Date(Date.UTC(2026, 9, 31, 10, 0, second)),
+    ));
+  }
+  imported = recordAnswer(imported, {
+    sessionId: 3,
+    input: { questionId: "G001", position: 0, chosen: [0], timeMs: 1 },
+    now: AT,
+  }).progress;
+  const closedAt = new Date(Date.UTC(2026, 9, 31, 10, 0, 9));
+  const replaced = replaceProgress(local.progress, imported, closedAt);
+
+  expect(replaced.sessions.map((session) => session.id)).toStrictEqual([3]);
+  expect(replaced.sessions[0]?.finishedAt).toBe(closedAt.toISOString());
+  expect(
+    startSession(replaced, {
+      mode: "practice",
+      focus: "smart",
+      questionCount: 2,
+    }).result,
+  ).toBe(4);
 });
