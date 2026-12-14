@@ -91,8 +91,9 @@ different:
 (`/fuehrerscheintest/`), serves that build with `vp preview` on port 5189, and
 runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)
 (`@lhci/cli` 0.17.0) against the app five times
-with Lighthouse's default mobile throttling. The self-contained `Lighthouse`
-workflow runs on every pull request and manual dispatch, auditing only the
+with Lighthouse's default mobile throttling. The `lighthouse`
+workflow runs on every pull request and manual dispatch via the reusable
+`lighthouse.yaml` workflow, auditing only the
 main app page. Its build uses `vp build --logLevel warn` to retain warnings
 and errors while keeping routine build output out of the audit log. Assertions in `.lighthouserc.json` apply to each metric's
 median, and each one fails the build:
@@ -126,7 +127,7 @@ needed.
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Commit messages and PR titles | Conventional Commits (`feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`, …)                                                                                    |
 | `main`                        | `Protect main` ruleset: pull requests, squash merges only, review threads resolved, every pull-request check required (no up-to-date branch needed), no deletion or force-push |
-| Workflows                     | Pull requests, with manual dispatch for `Lighthouse`; `Pages` deploys `main` to GitHub Pages; actions pinned to full commit SHAs; least-privilege tokens; no persisted credentials                 |
+| Workflows                     | Pull requests, with manual dispatch for `lighthouse`; `Pages` deploys `main` to GitHub Pages; actions pinned to full commit SHAs; least-privilege tokens; no persisted credentials                 |
 | Merge settings                | Squash only, auto-merge allowed, branches deleted after merge; pull requests from collaborators only                                                                           |
 
 ## Versions
