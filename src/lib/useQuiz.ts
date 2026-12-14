@@ -1,6 +1,6 @@
 // Behaviour of the quiz view: choosing, checking, moving and finishing, with
 // the API calls. Kept apart from the markup so each piece stays simple.
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 import { api } from "./api.ts";
 import { question as findQuestion } from "./catalogue.ts";
@@ -114,7 +114,7 @@ function useSubmit(
 } {
   const [busy, setBusy] = useState(false);
   const { latest, onFinished, onError } = options;
-  const submitNow = useCallback(() => {
+  const submitNow = () => {
     if (busy) {
       return;
     }
@@ -126,7 +126,7 @@ function useSubmit(
         setBusy(false);
       },
     });
-  }, [busy, latest, onError, onFinished]);
+  };
   return { busy, submitNow };
 }
 
