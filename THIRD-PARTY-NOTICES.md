@@ -15,3 +15,7 @@ for the theory test, and none of its wording, pictures or videos are used.
 
 Fonts (Fraunces and Hanken Grotesk) are installed from npm under the SIL Open
 Font License 1.1 and bundled into the build.
+
+The hex sticker in `docs/images/logo.png` sets its title in Rubik and its URL
+in Aller. `hextools/sticker.py` downloads both when it runs; neither is
+bundled.

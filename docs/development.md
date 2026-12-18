@@ -49,7 +49,7 @@ with narrow exceptions explained next to their configuration.
 | Dead code and health | fallow: unused files, exports and dependencies, duplication, cyclomatic and cognitive ≤ 5, CRAP ≤ 21   | `fallow`                                  |
 | CSS                  | Stylelint with every [Project Wallace](https://github.com/projectwallace/stylelint-plugin) rule; see [CSS limits](#css-limits) | `css-quality`                             |
 | Python lint          | Ruff `ALL` with preview, mccabe ≤ 5, lazy imports required                                             | `lint-python`                             |
-| Python types         | ty with every rule; pyrefly 100% type coverage                                                         | `typecheck-python`, `typecoverage-python` |
+| Python types         | ty with every rule; pyrefly 100% type coverage; `uv check --script` for `hextools/sticker.py`          | `typecheck-python`, `typecoverage-python` |
 | Python tests         | pytest strict mode, warnings as errors                                                                 | `test-scripts`                            |
 | End to end           | Playwright on desktop and mobile, axe WCAG 2.2 AA audit of every screen                                | `test-e2e`                                |
 | Lighthouse           | See [Lighthouse](#lighthouse): five mobile runs, median ≥ 90 performance, 100 in every other category  | `lighthouse`                              |
