@@ -4,7 +4,7 @@
 
 | Tool                                             | Why                                                                                                     |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| Node 26 and [Vite+](https://viteplus.dev) (`vp`) | Runtime and toolchain; provisions Node and pnpm |
+| Node 26 and [Vite+](https://viteplus.dev) (`vp`) | Runtime and toolchain; provisions Node and pnpm                                                         |
 | [uv](https://docs.astral.sh/uv/)                 | Python data pipeline and its tools (Ruff, ty, pyrefly, pytest)                                          |
 | [prek](https://github.com/j178/prek)             | Git hooks (run through `uv tool run`)                                                                   |
 | typos, lychee, gitleaks                          | Spelling, links and secret scanning                                                                     |
@@ -19,8 +19,8 @@ Run `make` for the full list with descriptions.
 | Group       | Targets                                                                                                                                                                                                                |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | App         | `start`, `serve`, `open`, `dev`, `build`, `build-pages`, `social-card`                                                                                                                                                 |
-| Quality     | `qa`, `qa-js`, `qa-python`, `lint`, `lint-python`, `typecheck`, `typecheck-python`, `typecoverage-python`, `fallow`, `css-quality`, `file-naming`, `lint-markdown`, `spell-check`, `link-check`, `format`, `fix`, `ci` |
-| Tests       | `test`, `test-unit`, `test-watch`, `test-scripts`, `test-e2e`, `lighthouse`                                                                                                                         |
+| Quality     | `qa`, `qa-js`, `qa-python`, `lint`, `lint-python`, `typecheck`, `typecheck-python`, `typecoverage-python`, `fallow`, `css-quality`, `file-naming`, `lint-markdown`, `lint-toml`, `lint-yaml`, `spell-check`, `link-check`, `format`, `fix`, `ci` |
+| Tests       | `test`, `test-unit`, `test-watch`, `test-scripts`, `test-e2e`, `lighthouse`                                                                                                                                            |
 | Security    | `security`, `secret-scan`, `secret-scan-ci`, `workflow-lint`, `workflow-audit`, `audit-js`, `audit-python`                                                                                                             |
 | Hooks       | `hooks-install`, `hooks`, `hooks-push`, `hooks-update`                                                                                                                                                                 |
 | Data        | `data`, `data-refresh`                                                                                                                                                                                                 |
@@ -41,7 +41,7 @@ with narrow exceptions explained next to their configuration.
 | Gate                 | Tool and policy                                                                                        | Make target                               |
 | -------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
 | File naming          | ls-lint: kebab-case, PascalCase components, camelCase modules, snake_case Python                       | `file-naming`                             |
-| Formatting           | Oxfmt (80 columns, sorted imports); Ruff format                                                        | `lint`, `lint-python`                     |
+| Formatting           | Oxfmt (80 columns, sorted imports); Ruff format; Tombi (TOML)                                          | `lint`, `lint-python`, `lint-toml`        |
 | TypeScript lint      | Oxlint, type-aware, **every category as errors**, 12 plugins, complexity ≤ 5, warnings fail            | `lint`                                    |
 | Types                | TypeScript 7 with the strictest options (`exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, …)  | `typecheck`                               |
 | Boundaries           | Zod schemas validate the catalogue, store inputs, IndexedDB documents, backup files and `localStorage` | —                                         |
@@ -54,6 +54,8 @@ with narrow exceptions explained next to their configuration.
 | End to end           | Playwright on desktop and mobile, axe WCAG 2.2 AA audit of every screen                                | `test-e2e`                                |
 | Lighthouse           | See [Lighthouse](#lighthouse): five mobile runs, median ≥ 90 performance, 100 in every other category  | `lighthouse`                              |
 | Markdown             | rumdl                                                                                                  | `lint-markdown`                           |
+| TOML                 | Tombi format and lint, warnings fail                                                                   | `lint-toml`                               |
+| YAML                 | ryl, including Markdown front matter; flow sequences and mappings such as `[main]` are forbidden       | `lint-yaml`                               |
 | Spelling             | typos, British English                                                                                 | `spell-check`                             |
 | Links                | lychee                                                                                                 | `link-check`                              |
 | Secrets              | gitleaks over the whole history                                                                        | `secret-scan`                             |
@@ -119,7 +121,7 @@ needed.
 
 | Hook stage | Runs                                                      |
 | ---------- | --------------------------------------------------------- |
-| pre-commit | Ruff, rumdl, typos, ls-lint, Oxfmt + Oxlint, file hygiene |
+| pre-commit | Ruff, rumdl, Tombi, ryl, typos, ls-lint, Oxfmt + Oxlint, file hygiene |
 | pre-push   | TypeScript types; Ruff, ty and pyrefly; unit tests        |
 | commit-msg | Conventional Commits (strict)                             |
 
@@ -127,7 +129,7 @@ needed.
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Commit messages and PR titles | Conventional Commits (`feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`, …)                                                                                    |
 | `main`                        | `Protect main` ruleset: pull requests, squash merges only, review threads resolved, every pull-request check required (no up-to-date branch needed), no deletion or force-push |
-| Workflows                     | Pull requests, with manual dispatch for `lighthouse`; `Pages` deploys `main` to GitHub Pages; actions pinned to full commit SHAs; least-privilege tokens; no persisted credentials                 |
+| Workflows                     | Pull requests, with manual dispatch for `lighthouse`; `Pages` deploys `main` to GitHub Pages; actions pinned to full commit SHAs; least-privilege tokens; no persisted credentials |
 | Merge settings                | Squash only, auto-merge allowed, branches deleted after merge; pull requests from collaborators only                                                                           |
 
 ## Versions
@@ -141,7 +143,7 @@ Each version has one source of truth.
 | Vite+                               | `catalog` in `pnpm-workspace.yaml`                                                                                          |
 | Python and its tools                | `scripts/pyproject.toml`, locked in `scripts/uv.lock`                                                                       |
 | prek                                | `PREK_VERSION` in `makefiles/hooks.mk`, `minimum_prek_version` in `prek.toml`, `prek-action`'s `latest-known` version in CI |
-| rumdl, zizmor, actionlint, gitleaks | `makefiles/quality.mk`, `makefiles/security.mk`                                                                             |
+| rumdl, Tombi, ryl, zizmor, actionlint, gitleaks | `makefiles/quality.mk`, `makefiles/security.mk`; Tombi and ryl also in `prek.toml`                                          |
 | Lighthouse CI (`@lhci/cli`)         | `lighthouse` task in `vite.config.ts`                                                                                       |
 | GitHub Actions                      | Commit SHA plus `# vX.Y.Z` comment in each workflow                                                                         |
 

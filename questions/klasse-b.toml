@@ -12,12 +12,20 @@ correct = [1]
 
 [questions.de]
 q = "Wie schnell dürfen Sie mit einem Pkw innerhalb geschlossener Ortschaften höchstens fahren, wenn nichts anderes angeordnet ist?"
-o = ["30 km/h", "50 km/h", "60 km/h"]
+o = [
+  "30 km/h",
+  "50 km/h",
+  "60 km/h",
+]
 why = "Innerhalb geschlossener Ortschaften beträgt die zulässige Höchstgeschwindigkeit für alle Kraftfahrzeuge 50 km/h, sofern Verkehrszeichen nichts anderes anordnen."
 
 [questions.en]
 q = "What is the speed limit for a car in built-up areas, unless signs say otherwise?"
-o = ["30 km/h", "50 km/h", "60 km/h"]
+o = [
+  "30 km/h",
+  "50 km/h",
+  "60 km/h",
+]
 why = "In built-up areas the speed limit for all motor vehicles is 50 km/h, unless signs say otherwise."
 
 [[questions]]
@@ -30,12 +38,20 @@ correct = [1]
 
 [questions.de]
 q = "Wie schnell dürfen Sie mit einem Pkw außerhalb geschlossener Ortschaften auf einer Landstraße mit einem Fahrstreifen je Richtung höchstens fahren?"
-o = ["80 km/h", "100 km/h", "120 km/h"]
+o = [
+  "80 km/h",
+  "100 km/h",
+  "120 km/h",
+]
 why = "Außerorts gilt für Pkw 100 km/h. Die Grenze entfällt auf Autobahnen, auf Straßen mit baulich getrennten Richtungsfahrbahnen und auf Straßen mit mindestens zwei markierten Fahrstreifen je Richtung."
 
 [questions.en]
 q = "What is the speed limit for a car on a country road with one lane in each direction?"
-o = ["80 km/h", "100 km/h", "120 km/h"]
+o = [
+  "80 km/h",
+  "100 km/h",
+  "120 km/h",
+]
 why = "Outside built-up areas the limit for cars is 100 km/h. It does not apply on motorways, dual carriageways or roads with at least two marked lanes in each direction."
 
 [[questions]]
@@ -48,12 +64,20 @@ correct = [1]
 
 [questions.de]
 q = "Wie schnell dürfen Sie mit einem Pkw mit Anhänger auf der Autobahn höchstens fahren, wenn keine Ausnahmegenehmigung vorliegt?"
-o = ["60 km/h", "80 km/h", "100 km/h"]
+o = [
+  "60 km/h",
+  "80 km/h",
+  "100 km/h",
+]
 why = "Für Pkw mit Anhänger gelten außerorts und auf Autobahnen 80 km/h. Nur mit einer eingetragenen Tempo-100-Zulassung sind auf Autobahnen 100 km/h erlaubt."
 
 [questions.en]
 q = "What is the speed limit for a car towing a trailer on the motorway, without a special permit?"
-o = ["60 km/h", "80 km/h", "100 km/h"]
+o = [
+  "60 km/h",
+  "80 km/h",
+  "100 km/h",
+]
 why = "Cars towing a trailer are limited to 80 km/h outside built-up areas and on motorways. Only with a registered 100 km/h approval may they go 100 km/h on motorways."
 
 [[questions]]
@@ -66,12 +90,20 @@ correct = [1]
 
 [questions.de]
 q = "Wie schnell dürfen Sie mit Schneeketten höchstens fahren?"
-o = ["30 km/h", "50 km/h", "80 km/h"]
+o = [
+  "30 km/h",
+  "50 km/h",
+  "80 km/h",
+]
 why = "Mit Schneeketten beträgt die Höchstgeschwindigkeit auch unter günstigsten Umständen 50 km/h."
 
 [questions.en]
 q = "What is the highest speed you may drive at with snow chains fitted?"
-o = ["30 km/h", "50 km/h", "80 km/h"]
+o = [
+  "30 km/h",
+  "50 km/h",
+  "80 km/h",
+]
 why = "With snow chains the speed limit is 50 km/h, even in the best conditions."
 
 [[questions]]
@@ -83,12 +115,20 @@ correct = [1]
 
 [questions.de]
 q = "Welche Richtgeschwindigkeit gilt auf Autobahnen für Pkw?"
-o = ["120 km/h", "130 km/h", "150 km/h"]
+o = [
+  "120 km/h",
+  "130 km/h",
+  "150 km/h",
+]
 why = "Auf Autobahnen ohne Tempolimit gilt für Pkw eine Richtgeschwindigkeit von 130 km/h. Wer schneller fährt, kann bei einem Unfall eine Mithaftung tragen."
 
 [questions.en]
 q = "What is the recommended speed for cars on motorways?"
-o = ["120 km/h", "130 km/h", "150 km/h"]
+o = [
+  "120 km/h",
+  "130 km/h",
+  "150 km/h",
+]
 why = "On motorways without a speed limit, the recommended speed for cars is 130 km/h. Drivers who go faster can share liability in an accident."
 
 [[questions]]
@@ -101,12 +141,20 @@ correct = [1]
 
 [questions.de]
 q = "Welche Profiltiefe müssen die Reifen eines Pkw mindestens haben?"
-o = ["1,0 mm", "1,6 mm", "3,0 mm"]
+o = [
+  "1,0 mm",
+  "1,6 mm",
+  "3,0 mm",
+]
 why = "Das Hauptprofil muss am ganzen Umfang mindestens 1,6 mm tief sein. Für Sommerreifen werden 3 mm, für Winterreifen 4 mm empfohlen, weil der Bremsweg bei Nässe und Schnee darunter deutlich länger wird."
 
 [questions.en]
 q = "What is the minimum tread depth for a car's tyres?"
-o = ["1.0 mm", "1.6 mm", "3.0 mm"]
+o = [
+  "1.0 mm",
+  "1.6 mm",
+  "3.0 mm",
+]
 why = "The main tread must be at least 1.6 mm deep all round. 3 mm is recommended for summer tyres and 4 mm for winter tyres, because braking distances on wet and snowy roads grow markedly below that."
 
 [[questions]]
@@ -189,7 +237,10 @@ why = "If a load sticks out more than 1 m beyond the rear reflectors, its end mu
 id = "B010"
 topic = "technik"
 points = 2
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Wann prüfen Sie den Reifendruck?"
@@ -237,7 +288,10 @@ why = "Brake fluid attracts moisture. As its water content rises its boiling poi
 id = "B012"
 topic = "technik"
 points = 3
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was bewirkt das Antiblockiersystem (ABS) bei einer Vollbremsung?"
@@ -262,7 +316,11 @@ id = "B013"
 topic = "betrieb"
 points = 3
 law = "§ 53a StVZO"
-correct = [0, 1, 2]
+correct = [
+  0,
+  1,
+  2,
+]
 
 [questions.de]
 q = "Was müssen Sie in einem Pkw mitführen?"
@@ -314,7 +372,10 @@ id = "B015"
 topic = "eignung"
 points = 4
 law = "§ 6 FeV"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Welche Anhänger dürfen Sie mit der Fahrerlaubnis der Klasse B ziehen?"
@@ -344,12 +405,20 @@ correct = [1]
 
 [questions.de]
 q = "Bis zu welcher zulässigen Gesamtmasse dürfen Sie mit Klasse B Kraftfahrzeuge führen?"
-o = ["2800 kg", "3500 kg", "7500 kg"]
+o = [
+  "2800 kg",
+  "3500 kg",
+  "7500 kg",
+]
 why = "Klasse B gilt für Kraftfahrzeuge bis 3500 kg zulässiger Gesamtmasse, die für höchstens acht Personen außer dem Fahrer gebaut sind."
 
 [questions.en]
 q = "Up to what maximum permitted mass may you drive motor vehicles with a class B licence?"
-o = ["2800 kg", "3500 kg", "7500 kg"]
+o = [
+  "2800 kg",
+  "3500 kg",
+  "7500 kg",
+]
 why = "Class B covers motor vehicles up to 3500 kg maximum permitted mass, built to carry no more than eight people besides the driver."
 
 [[questions]]
@@ -357,7 +426,10 @@ id = "B017"
 topic = "eignung"
 points = 4
 law = "§ 48a FeV"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was gilt beim begleiteten Fahren ab 17?"
@@ -455,7 +527,10 @@ why = "Constant braking makes the brakes hot and weak. A low gear lets the engin
 id = "B021"
 topic = "technik"
 points = 3
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Ihr Pkw ist schwer beladen. Was ändert sich?"
@@ -479,7 +554,10 @@ why = "More mass lengthens the braking distance and changes handling in bends. L
 id = "B022"
 topic = "technik"
 points = 2
-correct = [0, 2]
+correct = [
+  0,
+  2,
+]
 
 [questions.de]
 q = "Während der Fahrt leuchtet die Öldruck-Kontrollleuchte auf. Was tun Sie?"
@@ -504,7 +582,10 @@ id = "B023"
 topic = "verhalten"
 points = 4
 law = "§ 9 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was gilt beim Rückwärtsfahren?"
@@ -577,7 +658,10 @@ why = "When the car coasts in gear, the fuel cut-off stops the fuel supply. In n
 id = "B026"
 topic = "technik"
 points = 2
-correct = [0, 2]
+correct = [
+  0,
+  2,
+]
 
 [questions.de]
 q = "Was bewirkt die Rekuperation bei einem Elektroauto?"
@@ -625,7 +709,10 @@ why = "Electric cars are almost silent at low speed. Pedestrians and cyclists wh
 id = "B028"
 topic = "betrieb"
 points = 3
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was beachten Sie beim Tanken?"
@@ -649,7 +736,10 @@ why = "Fuel vapour ignites easily. The engine must be off while refuelling, and 
 id = "B029"
 topic = "gefahren"
 points = 4
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Sie fahren mit einem Anhänger. Was ändert sich im Vergleich zur Fahrt ohne Anhänger?"
@@ -673,7 +763,10 @@ why = "A trailer lengthens braking and overtaking distances, and the combination
 id = "B030"
 topic = "technik"
 points = 3
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Woran erkennen Sie, dass die Stoßdämpfer verschlissen sein könnten?"
