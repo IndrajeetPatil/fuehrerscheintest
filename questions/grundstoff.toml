@@ -13,7 +13,10 @@ topic = "vorfahrt"
 points = 5
 sign = "z205"
 law = "§ 8 StVO"
-correct = [0, 2]
+correct = [
+  0,
+  2,
+]
 
 [questions.de]
 q = "Was müssen Sie an diesem Verkehrszeichen tun?"
@@ -39,7 +42,10 @@ topic = "vorfahrt"
 points = 5
 sign = "z206"
 law = "Anlage 2 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Wo müssen Sie an diesem Verkehrszeichen anhalten?"
@@ -114,7 +120,10 @@ id = "G005"
 topic = "vorfahrt"
 points = 5
 law = "§ 10 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Sie wollen aus einer Grundstücksausfahrt auf die Straße fahren. Was gilt?"
@@ -139,7 +148,10 @@ id = "G006"
 topic = "vorfahrt"
 points = 4
 law = "§ 36 StVO"
-correct = [0, 2]
+correct = [
+  0,
+  2,
+]
 
 [questions.de]
 q = "Ein Polizeibeamter an einer Kreuzung hebt einen Arm senkrecht hoch. Was bedeutet das?"
@@ -177,7 +189,11 @@ why = "Zeichen und Weisungen von Polizeibeamten gehen allen anderen Anordnungen 
 
 [questions.en]
 q = "A police officer directs traffic at a crossroads with lights and signs. Which do you follow?"
-o = ["The police officer's signals", "The traffic lights", "The road signs"]
+o = [
+  "The police officer's signals",
+  "The traffic lights",
+  "The road signs",
+]
 why = "Signals and instructions from police officers override every other rule, including traffic lights and road signs."
 
 [[questions]]
@@ -186,7 +202,10 @@ topic = "vorfahrt"
 points = 4
 sign = "z720"
 law = "§ 37 StVO"
-correct = [0, 2]
+correct = [
+  0,
+  2,
+]
 
 [questions.de]
 q = "Die Ampel zeigt Rot, rechts daneben hängt dieses Schild. Was gilt, wenn Sie rechts abbiegen wollen?"
@@ -238,7 +257,10 @@ topic = "vorfahrt"
 points = 4
 sign = "z306"
 law = "Anlage 3 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was bedeutet dieses Verkehrszeichen?"
@@ -264,7 +286,10 @@ topic = "vorfahrt"
 points = 4
 sign = "z307"
 law = "Anlage 3 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was bedeutet dieses Verkehrszeichen?"
@@ -340,7 +365,10 @@ id = "G014"
 topic = "vorfahrt"
 points = 5
 law = "§ 9 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Sie biegen rechts ab. Ein Radfahrer fährt neben Ihnen auf dem Radweg geradeaus weiter, Fußgänger gehen über die Straße, in die Sie abbiegen. Was tun Sie?"
@@ -365,7 +393,10 @@ id = "G015"
 topic = "vorfahrt"
 points = 4
 law = "§ 8 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Sie fahren in einen Kreisverkehr ein, an dessen Einfahrt das Zeichen „Vorfahrt gewähren“ steht. Was gilt?"
@@ -419,12 +450,20 @@ correct = [0]
 
 [questions.de]
 q = "Auf einer Autobahn mit drei Fahrstreifen stockt der Verkehr. Sie fahren auf dem mittleren Fahrstreifen. Wohin weichen Sie für die Rettungsgasse aus?"
-o = ["Nach rechts", "Nach links", "Gar nicht, ich bleibe in der Mitte"]
+o = [
+  "Nach rechts",
+  "Nach links",
+  "Gar nicht, ich bleibe in der Mitte",
+]
 why = "Die Rettungsgasse entsteht zwischen dem äußerst linken und dem rechts daneben liegenden Fahrstreifen. Wer links fährt, weicht nach links aus; alle anderen nach rechts."
 
 [questions.en]
 q = "Traffic is slowing to a crawl on a three-lane motorway and you are in the middle lane. Which way do you move to form an emergency corridor?"
-o = ["To the right", "To the left", "Not at all; I stay in the middle"]
+o = [
+  "To the right",
+  "To the left",
+  "Not at all; I stay in the middle",
+]
 why = "The emergency corridor forms between the leftmost lane and the lane next to it. Drivers in the leftmost lane move left; everyone else moves right."
 
 [[questions]]
@@ -457,7 +496,10 @@ id = "G019"
 topic = "gefahren"
 points = 5
 law = "§ 3 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Am Fahrbahnrand steht ein älterer Mensch, der unsicher wirkt und die Straße überqueren möchte. Wie verhalten Sie sich?"
@@ -482,7 +524,10 @@ id = "G020"
 topic = "gefahren"
 points = 5
 law = "§ 20 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Ein Linienbus steht mit eingeschaltetem Warnblinklicht an einer Haltestelle. Wie verhalten Sie sich?"
@@ -520,7 +565,11 @@ why = "Linien- und Schulbusse, die sich mit Warnblinklicht einer Haltestelle nä
 
 [questions.en]
 q = "A school bus with its hazard lights on is approaching a stop. May you overtake it?"
-o = ["No", "Yes, at walking pace", "Yes, if there is no oncoming traffic"]
+o = [
+  "No",
+  "Yes, at walking pace",
+  "Yes, if there is no oncoming traffic",
+]
 why = "Service and school buses approaching a stop with their hazard lights on must not be overtaken."
 
 [[questions]]
@@ -533,12 +582,20 @@ correct = [1]
 
 [questions.de]
 q = "Wegen Nebels beträgt die Sichtweite weniger als 50 m. Wie schnell dürfen Sie höchstens fahren?"
-o = ["30 km/h", "50 km/h", "80 km/h"]
+o = [
+  "30 km/h",
+  "50 km/h",
+  "80 km/h",
+]
 why = "Bei einer Sichtweite unter 50 m durch Nebel, Schneefall oder Regen sind höchstens 50 km/h erlaubt, wenn nicht eine noch geringere Geschwindigkeit geboten ist."
 
 [questions.en]
 q = "Fog has cut visibility to less than 50 m. What is the highest speed you may drive at?"
-o = ["30 km/h", "50 km/h", "80 km/h"]
+o = [
+  "30 km/h",
+  "50 km/h",
+  "80 km/h",
+]
 why = "When fog, snow or rain cut visibility below 50 m, the limit is 50 km/h, or lower if the conditions call for it."
 
 [[questions]]
@@ -570,7 +627,10 @@ why = "The rear fog light dazzles drivers behind and may be used only when fog c
 id = "G024"
 topic = "gefahren"
 points = 4
-correct = [0, 2]
+correct = [
+  0,
+  2,
+]
 
 [questions.de]
 q = "Bei starkem Regen wird die Lenkung plötzlich leicht – Aquaplaning. Was tun Sie?"
@@ -594,7 +654,10 @@ why = "When aquaplaning, the tyres float on the water. Ease off, press the clutc
 id = "G025"
 topic = "gefahren"
 points = 4
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Nachts steht ein Reh im Scheinwerferlicht auf der Fahrbahn. Was tun Sie?"
@@ -620,7 +683,10 @@ why = "Full beam makes wild animals freeze. Dipping the lights and sounding the 
 id = "G026"
 topic = "gefahren"
 points = 4
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Wo müssen Sie bei Temperaturen um den Gefrierpunkt besonders mit Glätte rechnen?"
@@ -649,12 +715,20 @@ correct = [1]
 
 [questions.de]
 q = "Wie lang ist nach der Faustformel der Bremsweg bei einer normalen Bremsung aus 50 km/h?"
-o = ["15 m", "25 m", "50 m"]
+o = [
+  "15 m",
+  "25 m",
+  "50 m",
+]
 why = "Faustformel für den normalen Bremsweg: (Geschwindigkeit in km/h ÷ 10) × (Geschwindigkeit in km/h ÷ 10). Bei 50 km/h: 5 × 5 = 25 m."
 
 [questions.en]
 q = "By the rule of thumb, what is the braking distance of a normal stop from 50 km/h?"
-o = ["15 m", "25 m", "50 m"]
+o = [
+  "15 m",
+  "25 m",
+  "50 m",
+]
 why = "Rule of thumb for normal braking distance: (speed in km/h ÷ 10) × (speed in km/h ÷ 10). At 50 km/h: 5 × 5 = 25 m."
 
 [[questions]]
@@ -666,12 +740,20 @@ correct = [1]
 
 [questions.de]
 q = "Wie lang ist nach der Faustformel der Reaktionsweg bei 50 km/h?"
-o = ["5 m", "15 m", "25 m"]
+o = [
+  "5 m",
+  "15 m",
+  "25 m",
+]
 why = "Faustformel für den Reaktionsweg: (Geschwindigkeit in km/h ÷ 10) × 3. Bei 50 km/h: 5 × 3 = 15 m, zurückgelegt in der knappen Sekunde, bevor die Bremse wirkt."
 
 [questions.en]
 q = "By the rule of thumb, what is the reaction distance at 50 km/h?"
-o = ["5 m", "15 m", "25 m"]
+o = [
+  "5 m",
+  "15 m",
+  "25 m",
+]
 why = "Rule of thumb for reaction distance: (speed in km/h ÷ 10) × 3. At 50 km/h: 5 × 3 = 15 m, covered in the second or so before the brakes act."
 
 [[questions]]
@@ -683,12 +765,20 @@ correct = [1]
 
 [questions.de]
 q = "Wie lang ist nach den Faustformeln der Anhalteweg bei einer normalen Bremsung aus 100 km/h?"
-o = ["100 m", "130 m", "200 m"]
+o = [
+  "100 m",
+  "130 m",
+  "200 m",
+]
 why = "Anhalteweg = Reaktionsweg + Bremsweg. Bei 100 km/h: 10 × 3 = 30 m Reaktionsweg plus 10 × 10 = 100 m Bremsweg, zusammen 130 m."
 
 [questions.en]
 q = "By the rules of thumb, what is the stopping distance of a normal stop from 100 km/h?"
-o = ["100 m", "130 m", "200 m"]
+o = [
+  "100 m",
+  "130 m",
+  "200 m",
+]
 why = "Stopping distance = reaction distance + braking distance. At 100 km/h: 10 × 3 = 30 m reaction distance plus 10 × 10 = 100 m braking distance, 130 m in all."
 
 [[questions]]
@@ -699,12 +789,20 @@ correct = [1]
 
 [questions.de]
 q = "Wie verändert sich der Bremsweg, wenn sich die Geschwindigkeit verdoppelt?"
-o = ["Er verdoppelt sich", "Er vervierfacht sich", "Er bleibt gleich"]
+o = [
+  "Er verdoppelt sich",
+  "Er vervierfacht sich",
+  "Er bleibt gleich",
+]
 why = "Der Bremsweg wächst mit dem Quadrat der Geschwindigkeit: doppelte Geschwindigkeit, vierfacher Bremsweg."
 
 [questions.en]
 q = "How does the braking distance change when speed doubles?"
-o = ["It doubles", "It quadruples", "It stays the same"]
+o = [
+  "It doubles",
+  "It quadruples",
+  "It stays the same",
+]
 why = "Braking distance grows with the square of speed: twice the speed means four times the braking distance."
 
 [[questions]]
@@ -712,11 +810,19 @@ id = "G031"
 topic = "verhalten"
 points = 4
 law = "§ 5 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Sie überholen einen Radfahrer. Welche Seitenabstände müssen Sie mindestens einhalten?"
-o = ["Innerorts 1,5 m", "Außerorts 2 m", "Innerorts 1 m", "Außerorts 1,5 m"]
+o = [
+  "Innerorts 1,5 m",
+  "Außerorts 2 m",
+  "Innerorts 1 m",
+  "Außerorts 1,5 m",
+]
 why = "Beim Überholen von Fußgängern, Radfahrern und E-Scooter-Fahrern mit einem Kraftfahrzeug beträgt der Seitenabstand innerorts mindestens 1,5 m und außerorts mindestens 2 m."
 
 [questions.en]
@@ -734,7 +840,10 @@ id = "G032"
 topic = "verhalten"
 points = 4
 law = "§ 14 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Sie wollen nach dem Parken auf der Fahrbahnseite aussteigen. Was beachten Sie?"
@@ -759,7 +868,10 @@ id = "G033"
 topic = "verhalten"
 points = 4
 law = "§ 7 StVO"
-correct = [0, 2]
+correct = [
+  0,
+  2,
+]
 
 [questions.de]
 q = "Ein Fahrstreifen endet, der Verkehr ist dicht. Was gilt?"
@@ -784,7 +896,10 @@ id = "G034"
 topic = "verhalten"
 points = 4
 law = "§ 5 StVO"
-correct = [0, 2]
+correct = [
+  0,
+  2,
+]
 
 [questions.de]
 q = "Wann müssen Sie rechts überholen?"
@@ -809,7 +924,10 @@ id = "G035"
 topic = "verhalten"
 points = 4
 law = "§ 5 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Wann ist Überholen verboten?"
@@ -859,7 +977,10 @@ id = "G037"
 topic = "verhalten"
 points = 3
 law = "§ 16 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Wann dürfen Sie hupen?"
@@ -884,7 +1005,10 @@ id = "G038"
 topic = "verhalten"
 points = 4
 law = "§ 26 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Sie nähern sich einem Fußgängerüberweg (Zebrastreifen). Was gilt?"
@@ -909,7 +1033,10 @@ id = "G039"
 topic = "verhalten"
 points = 4
 law = "§ 37 StVO"
-correct = [0, 2]
+correct = [
+  0,
+  2,
+]
 
 [questions.de]
 q = "Die Ampel springt von Grün auf Gelb. Wie verhalten Sie sich?"
@@ -959,11 +1086,18 @@ id = "G041"
 topic = "verhalten"
 points = 3
 law = "Anlage 3 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was ist im Tunnel verboten?"
-o = ["Wenden", "Ohne Abblendlicht durchfahren", "Mit Abblendlicht durchfahren"]
+o = [
+  "Wenden",
+  "Ohne Abblendlicht durchfahren",
+  "Mit Abblendlicht durchfahren",
+]
 why = "Wer einen Tunnel (Zeichen 327) befährt, muss Abblendlicht benutzen und darf im Tunnel nicht wenden."
 
 [questions.en]
@@ -980,7 +1114,11 @@ id = "G042"
 topic = "verhalten"
 points = 4
 law = "§ 18 StVO"
-correct = [0, 1, 2]
+correct = [
+  0,
+  1,
+  2,
+]
 
 [questions.de]
 q = "Was ist auf der Autobahn verboten?"
@@ -1034,7 +1172,10 @@ id = "G044"
 topic = "vorfahrt"
 points = 4
 law = "§ 18 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Sie fahren über den Beschleunigungsstreifen auf die Autobahn auf. Was gilt?"
@@ -1059,7 +1200,10 @@ id = "G045"
 topic = "verhalten"
 points = 3
 law = "§ 15 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Ihr Auto bleibt auf einer schnellen Landstraße an einer schlecht sichtbaren Stelle liegen. Was tun Sie?"
@@ -1084,7 +1228,10 @@ id = "G046"
 topic = "verhalten"
 points = 3
 law = "§ 17 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Wann müssen Sie abblenden?"
@@ -1109,7 +1256,10 @@ id = "G047"
 topic = "verhalten"
 points = 3
 law = "§ 12 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Wo ist das Parken unzulässig?"
@@ -1134,7 +1284,10 @@ id = "G048"
 topic = "verhalten"
 points = 3
 law = "§ 12 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Wann parken Sie?"
@@ -1186,7 +1339,10 @@ topic = "zeichen"
 points = 3
 sign = "z286"
 law = "Anlage 2 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was ist an diesem Verkehrszeichen erlaubt?"
@@ -1216,12 +1372,20 @@ correct = [0]
 
 [questions.de]
 q = "Was bedeutet dieses Verkehrszeichen?"
-o = ["Verbot der Einfahrt", "Durchfahrt nur für Anlieger", "Haltverbot"]
+o = [
+  "Verbot der Einfahrt",
+  "Durchfahrt nur für Anlieger",
+  "Haltverbot",
+]
 why = "Zeichen 267 verbietet die Einfahrt. Man sieht es meist am Ende einer Einbahnstraße."
 
 [questions.en]
 q = "What does this sign mean?"
-o = ["No entry", "Access for residents only", "No stopping"]
+o = [
+  "No entry",
+  "Access for residents only",
+  "No stopping",
+]
 why = "Sign 267 means no entry. It is usually seen at the far end of a one-way street."
 
 [[questions]]
@@ -1230,7 +1394,10 @@ topic = "zeichen"
 points = 3
 sign = "z250"
 law = "Anlage 2 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was bedeutet dieses Verkehrszeichen?"
@@ -1282,7 +1449,10 @@ topic = "zeichen"
 points = 3
 sign = "z101"
 law = "Anlage 1 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was bedeutet dieses Verkehrszeichen?"
@@ -1295,7 +1465,11 @@ why = "Zeichen 101 warnt vor einer Gefahrstelle. Ein Zusatzzeichen darunter kann
 
 [questions.en]
 q = "What does this sign mean?"
-o = ["Danger", "A plate below it can say what the danger is", "Give way"]
+o = [
+  "Danger",
+  "A plate below it can say what the danger is",
+  "Give way",
+]
 why = "Sign 101 warns of a hazard. A plate below it can say what it is, such as an accident black spot or a damaged road surface."
 
 [[questions]]
@@ -1304,7 +1478,10 @@ topic = "vorfahrt"
 points = 5
 sign = "z201"
 law = "Anlage 2 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was bedeutet dieses Verkehrszeichen?"
@@ -1355,7 +1532,10 @@ topic = "zeichen"
 points = 3
 sign = "z220"
 law = "§ 12 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was gilt in einer Straße mit diesem Verkehrszeichen?"
@@ -1406,7 +1586,10 @@ id = "G059"
 topic = "umwelt"
 points = 3
 law = "§ 30 StVO"
-correct = [0, 2]
+correct = [
+  0,
+  2,
+]
 
 [questions.de]
 q = "Wie fahren Sie umweltschonend?"
@@ -1455,7 +1638,10 @@ why = "Running a vehicle's engine unnecessarily is prohibited. An engine warms u
 id = "G061"
 topic = "umwelt"
 points = 3
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was erhöht den Kraftstoffverbrauch?"
@@ -1509,12 +1695,20 @@ correct = [1]
 
 [questions.de]
 q = "Ab welchem Blutalkoholwert handeln Sie ordnungswidrig, auch ohne Ausfallerscheinungen?"
-o = ["0,3 Promille", "0,5 Promille", "1,1 Promille"]
+o = [
+  "0,3 Promille",
+  "0,5 Promille",
+  "1,1 Promille",
+]
 why = "Ab 0,5 Promille im Blut (0,25 mg/l in der Atemluft) ist das Fahren eine Ordnungswidrigkeit. Mit Ausfallerscheinungen kann es schon ab 0,3 Promille eine Straftat sein."
 
 [questions.en]
 q = "From what blood alcohol level do you commit an offence, even without signs of impairment?"
-o = ["0.3 per mille", "0.5 per mille", "1.1 per mille"]
+o = [
+  "0.3 per mille",
+  "0.5 per mille",
+  "1.1 per mille",
+]
 why = "From 0.5 per mille in the blood (0.25 mg/l in the breath), driving is an administrative offence. With signs of impairment it can be a crime from 0.3 per mille."
 
 [[questions]]
@@ -1522,7 +1716,10 @@ id = "G064"
 topic = "eignung"
 points = 5
 law = "§ 24c StVG"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was gilt für Fahranfänger in der Probezeit und für Fahrer unter 21 Jahren?"
@@ -1546,23 +1743,37 @@ why = "During probation and before turning 21, drivers must not drink at all: no
 id = "G065"
 topic = "eignung"
 points = 4
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Woran erkennen Sie, dass Sie übermüdet sind?"
-o = ["Häufiges Gähnen", "Brennende Augen", "Bessere Konzentration"]
+o = [
+  "Häufiges Gähnen",
+  "Brennende Augen",
+  "Bessere Konzentration",
+]
 why = "Gähnen, brennende Augen und Konzentrationsschwäche sind Warnzeichen. Dann hilft nur eine Pause, am besten mit kurzem Schlaf."
 
 [questions.en]
 q = "How can you tell that you are overtired?"
-o = ["Frequent yawning", "Stinging eyes", "Improved concentration"]
+o = [
+  "Frequent yawning",
+  "Stinging eyes",
+  "Improved concentration",
+]
 why = "Yawning, stinging eyes and poor concentration are warning signs. The only remedy is a break, ideally with a short nap."
 
 [[questions]]
 id = "G066"
 topic = "eignung"
 points = 4
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Sie müssen ein Medikament einnehmen. Was tun Sie, bevor Sie fahren?"
@@ -1592,12 +1803,20 @@ correct = [1]
 
 [questions.de]
 q = "Wie lange dauert die Probezeit nach dem ersten Erwerb einer Fahrerlaubnis?"
-o = ["1 Jahr", "2 Jahre", "3 Jahre"]
+o = [
+  "1 Jahr",
+  "2 Jahre",
+  "3 Jahre",
+]
 why = "Die Probezeit dauert zwei Jahre ab der Erteilung der ersten Fahrerlaubnis."
 
 [questions.en]
 q = "How long is the probation period after getting a first driving licence?"
-o = ["1 year", "2 years", "3 years"]
+o = [
+  "1 year",
+  "2 years",
+  "3 years",
+]
 why = "The probation period lasts two years from when the first licence is issued."
 
 [[questions]]
@@ -1605,7 +1824,10 @@ id = "G068"
 topic = "eignung"
 points = 4
 law = "§ 2a StVG"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Was folgt aus einem schwerwiegenden Verstoß in der Probezeit?"
@@ -1630,7 +1852,10 @@ id = "G069"
 topic = "verhalten"
 points = 4
 law = "§ 34 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Sie sind an einem Unfall beteiligt. Was müssen Sie tun?"
@@ -1655,7 +1880,10 @@ id = "G070"
 topic = "verhalten"
 points = 4
 law = "§ 323c StGB"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Sie kommen als Erste an eine Unfallstelle mit Verletzten. Was tun Sie?"
@@ -1705,7 +1933,10 @@ id = "G072"
 topic = "verhalten"
 points = 3
 law = "§ 17 StVO"
-correct = [0, 1]
+correct = [
+  0,
+  1,
+]
 
 [questions.de]
 q = "Wann müssen Sie auch am Tag mit Abblendlicht fahren?"

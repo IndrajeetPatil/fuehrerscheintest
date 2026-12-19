@@ -24,7 +24,8 @@ release, then iterate until all gates pass.
 | Local tools         | `uv`, `typos`, `lychee`, and `gitleaks`                                                      | `make doctor` lists the toolchain versions                                                                                                                          |
 
 Check the pinned `rumdl`, `zizmor`, `actionlint`, and `gitleaks` versions in
-`makefiles/`, and the `@lhci/cli` version in the `lighthouse` task of
+`makefiles/`, keep `TOMBI_VERSION` and `RYL_VERSION` in step with their hooks
+in `prek.toml`, and check the `@lhci/cli` version in the `lighthouse` task of
 `vite.config.ts`.
 
 ## Agent browser CLI and skill

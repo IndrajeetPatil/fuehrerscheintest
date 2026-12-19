@@ -3,19 +3,6 @@
 [default]
 locale = "en-gb"
 
-[files]
-extend-exclude = [
-  # German question text and the catalogue generated from it.
-  "questions/",
-  "src/data/catalogue.json",
-  "pnpm-lock.yaml",
-  "scripts/uv.lock",
-  # Generated coverage report.
-  "coverage/",
-  # Vendored upstream skill, kept verbatim.
-  ".agents/skills/agent-browser/",
-]
-
 [default.extend-identifiers]
 # GitHub GraphQL API names.
 minimizeComment = "minimizeComment"
@@ -56,3 +43,16 @@ technik = "technik"
 Technik = "Technik"
 oder = "oder"
 Ende = "Ende"
+
+[files]
+extend-exclude = [
+  # German question text and the catalogue generated from it.
+  "questions/",
+  "src/data/catalogue.json",
+  "pnpm-lock.yaml",
+  "scripts/uv.lock",
+  # Generated coverage report.
+  "coverage/",
+  # Vendored upstream skill, kept verbatim.
+  ".agents/skills/agent-browser/",
+]
