@@ -56,7 +56,7 @@ export default defineConfig({
       // Build quietly for the Pages base path, then audit with the same base
       // path in the preview server.
       lighthouse:
-        "PAGES_BASE=/fuehrerscheintest/ vp build --logLevel warn && vp dlx --silent @lhci/cli@0.17.0 collect && vp dlx --silent @lhci/cli@0.17.0 assert",
+        "PAGES_BASE=/fuehrerscheintest/ vp build --logLevel warn && vp dlx --silent @lhci/cli@0.18.0 collect && vp dlx --silent @lhci/cli@0.18.0 assert",
     },
   },
   test: {
