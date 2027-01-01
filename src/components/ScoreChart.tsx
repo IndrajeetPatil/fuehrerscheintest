@@ -23,7 +23,7 @@ function ScoreChart(
   }>,
 ): ReactElement {
   const { sessions, examDate } = props;
-  const [wrapper, width] = useElementWidth<HTMLDivElement>();
+  const [wrapper, width] = useElementWidth();
   const [hover, setHover] = useState<ChartPoint | null>(null);
   const model = chartModel({ sessions, examDate, width });
   return (
