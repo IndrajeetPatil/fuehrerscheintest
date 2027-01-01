@@ -16,21 +16,17 @@ const config = {
     // the TSX files (`text-ochre`, `rounded-lg`), which this stylesheet-only
     // check cannot see, so a token without a `var()` is not unused.
     "projectwallace/no-unused-custom-properties": null,
-    // Inapplicable here. The `.dark` block redeclares every colour token on
-    // purpose, and the rule compares names across the whole file without
-    // looking at the selector.
-    "projectwallace/no-duplicate-custom-properties": null,
 
     // Size and volume.
-    "projectwallace/max-file-size": 8816,
-    "projectwallace/max-lines-of-code": 247,
+    "projectwallace/max-file-size": 8729,
+    "projectwallace/max-lines-of-code": 233,
     "projectwallace/max-embedded-content-size": 466,
     "projectwallace/max-comments": [9, { ignoreCopyrightComments: true }],
-    "projectwallace/max-comment-size": [808, { ignoreCopyrightComments: true }],
-    "projectwallace/max-rules": 43,
+    "projectwallace/max-comment-size": [795, { ignoreCopyrightComments: true }],
+    "projectwallace/max-rules": 42,
     "projectwallace/max-atrules": 9,
-    "projectwallace/max-selectors": 51,
-    "projectwallace/max-declarations": 187,
+    "projectwallace/max-selectors": 50,
+    "projectwallace/max-declarations": 174,
 
     // Structure and complexity.
     "projectwallace/max-selectors-per-rule": 3,
@@ -44,11 +40,11 @@ const config = {
     "projectwallace/max-average-declarations-per-rule": 4,
     "projectwallace/max-average-selector-complexity": 2,
     // Rounded up to four decimal places.
-    "projectwallace/max-average-selector-specificity": [0, 1.1569, 0.4118],
-    "projectwallace/max-important-ratio": 0.0107,
+    "projectwallace/max-average-selector-specificity": [0, 1.16, 0.42],
+    "projectwallace/max-important-ratio": 0.0115,
     // Rounded down to four decimal places.
-    "projectwallace/min-declaration-uniqueness-ratio": 0.7165,
-    "projectwallace/min-selector-uniqueness-ratio": 0.9019,
+    "projectwallace/min-declaration-uniqueness-ratio": 0.6954,
+    "projectwallace/min-selector-uniqueness-ratio": 0.92,
 
     // Design tokens.
     "projectwallace/max-unique-colors": 28,
