@@ -1,6 +1,6 @@
 // Behaviour of the quiz view: choosing, checking, moving and finishing, with
 // the API calls. Kept apart from the markup so each piece stays simple.
-import { useState } from "react";
+import { useState, useTransition } from "react";
 
 import { api } from "./api.ts";
 import { question as findQuestion } from "./catalogue.ts";
@@ -101,35 +101,6 @@ async function record(
   }
 }
 
-/**
- * Submits the session once, re-enabling submission if saving fails.
- * @param options - The latest session and completion and error callbacks.
- * @returns Whether a submission is in flight, and the submit action.
- */
-function useSubmit(
-  options: Pick<QuizOptions, "latest" | "onFinished" | "onError">,
-): {
-  busy: boolean;
-  submitNow: () => void;
-} {
-  const [busy, setBusy] = useState(false);
-  const { latest, onFinished, onError } = options;
-  const submitNow = () => {
-    if (busy) {
-      return;
-    }
-    setBusy(true);
-    void submit(latest(), {
-      onFinished,
-      onError: (message) => {
-        onError(message);
-        setBusy(false);
-      },
-    });
-  };
-  return { busy, submitNow };
-}
-
 function checkLatest(options: QuizOptions): void {
   const session = options.latest();
   const item = session.items[session.index];
@@ -166,14 +137,20 @@ function enterLatest(options: QuizOptions, moveOn: () => void): void {
 function useQuiz(options: QuizOptions): Quiz {
   const { session, latest, onChange } = options;
   const [confirm, setConfirm] = useState<ConfirmKind>(null);
-  const { busy, submitNow } = useSubmit(options);
+  // Pending until the save settles, so a failed submission can be retried.
+  const [busy, startSubmit] = useTransition();
   const item = session.items[session.index] ?? BLANK_ITEM;
   const update = (change: (current: ActiveSession) => ActiveSession): void => {
     onChange(change(latest()));
   };
+  const submitOnce = (): void => {
+    if (!busy) {
+      startSubmit(async () => submit(latest(), options));
+    }
+  };
   const finish = (): void => {
     setConfirm(null);
-    submitNow();
+    submitOnce();
   };
   const steps: Readonly<Record<NextStep, () => void>> = {
     advance: () => {
@@ -214,7 +191,7 @@ function useQuiz(options: QuizOptions): Quiz {
     handleFinish: finish,
     handleEnd: () => {
       setConfirm(null);
-      endSession(latest(), { finish: submitNow, exit: options.onExit });
+      endSession(latest(), { finish: submitOnce, exit: options.onExit });
     },
     handleEnter: () => {
       enterLatest(options, next);
