@@ -1,6 +1,5 @@
-import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
-import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite-plus";
 
 // This file configures Vite+ as a whole: the dev and build servers, the
@@ -366,8 +365,7 @@ export default defineConfig({
   // code has no manual useCallback or useMemo. The build fails on any
   // component or hook it cannot compile.
   plugins: [
-    react(),
-    babel({ presets: [reactCompilerPreset({ panicThreshold: "all_errors" })] }),
+    react({ compiler: { panicThreshold: "all_errors" } }),
     tailwindcss(),
   ],
 });
