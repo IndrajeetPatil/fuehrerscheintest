@@ -1,7 +1,6 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
   "failOnParseError": true,
-  "ignoreDependencies": ["@types/babel__traverse"],
   "rules": {
     "unused-file": "error",
     "unused-export": "error",
