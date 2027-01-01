@@ -85,7 +85,6 @@ different:
 | `max-average-*` rules                                            | Rounded up to a whole number, the only values the plugin accepts                                     |
 | Ratios and average specificity                                   | Rounded to four decimal places, in the direction that still passes                                   |
 | `no-unused-custom-properties`                                    | Off: `@theme` tokens are used by Tailwind utilities in the TSX files, which the stylesheet cannot see |
-| `no-duplicate-custom-properties`                                 | Off: the `.dark` block redeclares every colour token on purpose                                      |
 
 ### Lighthouse
 

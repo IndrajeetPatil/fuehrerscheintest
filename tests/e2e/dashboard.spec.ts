@@ -82,12 +82,16 @@ test("follows the system theme until dark mode is toggled", async ({
     name: "Dunkler Modus · Dark mode",
   });
 
+  const themeColor = page.locator('meta[name="theme-color"]');
+
   await expect(html).toContainClass("dark");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(themeColor).toHaveAttribute("content", "rgb(23, 20, 16)");
 
   await toggle.click();
 
   await expect(html).not.toContainClass("dark");
+  await expect(themeColor).toHaveAttribute("content", "rgb(250, 248, 244)");
 
   await page.reload();
 

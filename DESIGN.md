@@ -109,10 +109,11 @@ design of [indrapatil.com](https://www.indrapatil.com/) (the base).
 Everything the base says applies here unless this file records a choice or an
 addition below.
 
-The tokens above mirror `src/index.css` (`@theme` for light mode, `.dark` for
-the `-dark` counterparts), which is normative; when either changes, update the
-other in the same commit. Both sets are the base values unchanged. When the
-base changes, bring this app in line and move the reconciled reference forward.
+The tokens above mirror `src/index.css` (each `@theme` colour is a
+`light-dark()` pair, with the `-dark` counterpart second), which is normative;
+when either changes, update the other in the same commit. Both sets are the
+base values unchanged. When the base changes, bring this app in line and move
+the reconciled reference forward.
 
 ## Overview
 
@@ -153,7 +154,8 @@ both.
 
 ## Dark mode
 
-- **Switching:** a `.dark` class on `<html>`, with `color-scheme: dark`. The
+- **Switching:** a `.dark` class on `<html>` sets `color-scheme: dark`, which
+  flips every `light-dark()` token. The
   reader's choice is stored in `localStorage` (`fst.theme`) only while it
   differs from the system: toggling back to what the system shows clears it.
   Without one, the app follows `prefers-color-scheme` and keeps following it

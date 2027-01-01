@@ -20,10 +20,9 @@ import {
 function applyTheme(theme: Theme): void {
   const root = document.documentElement;
   root.classList.toggle("dark", theme === "dark");
-  const paper = getComputedStyle(root).getPropertyValue("--color-bg").trim();
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", paper);
+    ?.setAttribute("content", getComputedStyle(root).backgroundColor);
 }
 
 /**
