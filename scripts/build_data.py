@@ -13,7 +13,7 @@ lazy from pathlib import Path
 lazy from typing import Final
 
 lazy from laws import law_url
-lazy from questions import TOPICS, Question, QuestionError, Text, load
+lazy from questions import TOPICS, Question, QuestionError, load
 lazy from signs import SIGNS
 
 ROOT: Final = Path(__file__).resolve().parent.parent
@@ -22,11 +22,6 @@ OUT_JSON: Final = ROOT / "src" / "data" / "catalogue.json"
 OUT_SIGNS: Final = ROOT / "public" / "signs"
 
 type Record = dict[str, object]
-
-
-def localised(text: Text) -> Record:
-    """The question, options and explanation in one language."""
-    return {"q": text.question, "o": list(text.options), "why": text.why}
 
 
 def sign(code: str | None) -> Record | None:
@@ -45,13 +40,13 @@ def law(reference: str | None) -> Record | None:
 def record(question: Question) -> Record:
     """One catalogue entry."""
     return {
-        "id": question.qid,
+        "id": question.id,
         "section": question.section,
         "topic": question.topic,
         "points": question.points,
-        "de": localised(question.de),
-        "en": localised(question.en),
-        "correct": list(question.correct),
+        "de": question.de.model_dump(),
+        "en": question.en.model_dump(),
+        "correct": question.correct,
         "sign": sign(question.sign),
         "law": law(question.law),
         "keepOrder": question.keep_order,
