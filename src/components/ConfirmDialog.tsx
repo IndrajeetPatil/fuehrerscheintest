@@ -1,17 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import type { ReactElement, ReactNode } from "react";
 
-function syncOpen(dialog: HTMLDialogElement | null, open: boolean): void {
-  if (dialog === null || dialog.open === open) {
-    return;
-  }
-  if (open) {
-    dialog.showModal();
-  } else {
-    dialog.close();
-  }
-}
-
 interface Props {
   open: boolean;
   title: string;
@@ -41,7 +30,13 @@ function ConfirmDialog(props: Readonly<Props>): ReactElement {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
-    syncOpen(ref.current, open);
+    const dialog = ref.current;
+    if (open) {
+      dialog?.showModal();
+    }
+    return () => {
+      dialog?.close();
+    };
   }, [open]);
   return (
     <dialog

@@ -51,6 +51,27 @@ test("ends a session early and saves the answers given", async ({ page }) => {
   await expectAccessible(page);
 });
 
+test("cancels ending a session with Escape and asks again", async ({
+  page,
+}) => {
+  await openDashboard(page);
+  await page.getByRole("button", { name: "Start practice" }).click();
+  const end = page.getByRole("button", { name: "End session" });
+  const dialog = page.getByRole("dialog");
+  await end.click();
+
+  await expect(dialog).toBeVisible();
+
+  await page.keyboard.press("Escape");
+
+  await expect(dialog).toBeHidden();
+  await expect(end).toBeFocused();
+
+  await end.click();
+
+  await expect(dialog).toBeVisible();
+});
+
 test("toggles the English column with the E key", async ({ page }) => {
   await openDashboard(page);
   await page.getByRole("button", { name: "Start practice" }).click();
