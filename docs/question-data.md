@@ -62,6 +62,8 @@ answers and backups refer to it by ID: give a rewritten question a new ID.
 
 ## Checks
 
+[Pydantic](https://docs.pydantic.dev/) models in `scripts/questions.py` check
+the shape of each entry, and a few functions check what spans several fields.
 The build stops and lists every problem when an entry breaks a rule:
 
 - Unknown or missing keys, wrong types, or text with stray whitespace.
@@ -71,7 +73,7 @@ The build stops and lists every problem when an entry breaks a rule:
 - A legal reference `laws.py` cannot turn into a link.
 - Option lists of different lengths in German and English, fewer than two or
   more than four options, or a repeated option.
-- `correct` that is empty, unsorted, repeats an index or points past the
+- `correct` that is empty, unsorted, repeats an index or points outside the
   options.
 - Numeric options (all starting with a digit) without `keep_order = true`.
 
