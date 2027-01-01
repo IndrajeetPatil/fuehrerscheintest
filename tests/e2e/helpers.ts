@@ -12,42 +12,26 @@ const WCAG_TAGS = [
 ];
 
 /**
- * Stores settings straight in the app's IndexedDB, then reloads, so each test
- * starts from a known state without clicking through the settings.
- * @param page - A page that has loaded the app.
- * @param patch - Settings to change.
+ * Sets the settings by importing a backup that holds nothing else, so each
+ * test starts from a known state without clicking through them.
+ * @param page - A page showing the dashboard.
+ * @param settings - Settings to start from.
  */
-async function setSettings(
+async function importSettings(
   page: Page,
-  patch: Record<string, unknown>,
+  settings: Record<string, unknown>,
 ): Promise<void> {
-  await page.evaluate(async (settings) => {
-    const request = indexedDB.open("fuehrerscheintest");
-    const opened = Promise.withResolvers<IDBDatabase>();
-    request.addEventListener("success", () => {
-      opened.resolve(request.result);
-    });
-    request.addEventListener("error", () => {
-      opened.reject(request.error ?? new Error("could not open IndexedDB"));
-    });
-    const db = await opened.promise;
-    const transaction = db.transaction("progress", "readwrite");
-    transaction
-      .objectStore("progress")
-      .put({ version: 1, settings, sessions: [], answers: [] }, "progress");
-    const written = Promise.withResolvers<undefined>();
-    transaction.addEventListener("complete", () => {
-      written.resolve(undefined);
-    });
-    transaction.addEventListener("abort", () => {
-      written.reject(
-        transaction.error ?? new Error("could not write settings"),
-      );
-    });
-    await written.promise;
-    db.close();
-  }, patch);
-  await page.reload();
+  const backup = {
+    app: "fuehrerscheintest",
+    exportedAt: "2026-10-31T10:00:00.000Z",
+    progress: { version: 1, settings, sessions: [], answers: [] },
+  };
+  await page.getByLabel("Backup file").setInputFiles({
+    name: "settings.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(backup)),
+  });
+  await expect(page.getByText("Imported settings.json.")).toBeVisible();
 }
 
 /**
@@ -106,18 +90,12 @@ async function openDashboard(
   patch: Record<string, unknown> = {},
 ): Promise<void> {
   await page.goto("/");
-  await expect(
-    page.getByRole("button", { name: "Start mock exam" }),
-  ).toBeVisible();
-  await setSettings(page, {
+  await importSettings(page, {
     examDate: "2030-11-11",
     showEnglish: true,
     shuffleOptions: true,
     ...patch,
   });
-  await expect(
-    page.getByRole("button", { name: "Start mock exam" }),
-  ).toBeVisible();
 }
 
 export { expectAccessible, openDashboard };
