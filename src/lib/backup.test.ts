@@ -85,6 +85,7 @@ test.each([
   },
 ])("rejects $name", ({ value }) => {
   expect(() => fromBackup(value)).toThrow(ValidationError);
+  expect(() => fromBackup(value)).not.toThrow(/G999/u);
 });
 
 test("never reuses a session id after a reset", () => {

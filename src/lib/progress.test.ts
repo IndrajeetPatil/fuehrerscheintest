@@ -187,6 +187,9 @@ describe("progress", () => {
     expect(() => recordAnswer(progress, { sessionId: id, input })).toThrow(
       ValidationError,
     );
+    expect(() => recordAnswer(progress, { sessionId: id, input })).not.toThrow(
+      /G999/u,
+    );
   });
 
   test("rejects unknown sessions and invalid session starts", () => {

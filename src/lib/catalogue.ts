@@ -102,6 +102,7 @@ function toggleOption(chosen: Choice, option: number): Choice {
 }
 
 export {
+  byId as questionsById,
   catalogue,
   correctText,
   isRight,

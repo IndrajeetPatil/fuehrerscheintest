@@ -1,20 +1,8 @@
 import type { ReactElement } from "react";
 
+import { masteryFilterSchema } from "#lib/catalogueSearch.ts";
 import type { CatalogueFilter } from "#lib/catalogueSearch.ts";
 import { MASTERY_LABEL } from "#lib/mastery.ts";
-import type { Mastery } from "#lib/mastery.ts";
-
-const OPTIONS: readonly (Mastery | "all")[] = [
-  "all",
-  "mastered",
-  "once",
-  "missed",
-  "new",
-];
-
-function isOption(value: string): value is Mastery | "all" {
-  return OPTIONS.some((option) => option === value);
-}
 
 /**
  * Sticky search box and mastery filter.
@@ -45,14 +33,14 @@ function CatalogueFilters(
         className="select"
         value={filter.mastery}
         onChange={(event) => {
-          const { value } = event.target;
-          if (isOption(value)) {
-            onChange({ ...filter, mastery: value });
+          const parsed = masteryFilterSchema.safeParse(event.target.value);
+          if (parsed.success) {
+            onChange({ ...filter, mastery: parsed.data });
           }
         }}
         aria-label="Filter by progress"
       >
-        {OPTIONS.map((option) => (
+        {masteryFilterSchema.options.map((option) => (
           <option
             key={option}
             value={option}

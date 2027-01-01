@@ -180,6 +180,41 @@ describe("persistence", () => {
 
     expect(load()).toBeNull();
   });
+
+  test("rejects saved sessions with unknown qid, out-of-range index or bad options", () => {
+    const unknownQid = practice([first()]);
+    const firstItem = required(unknownQid.items[0]);
+    firstItem.qid = "G999";
+    store.set("fst.activeSession.v1", JSON.stringify(unknownQid));
+
+    expect(load()).toBeNull();
+
+    const outOfRangeIndex = { ...practice([first()]), index: 1 };
+    store.set("fst.activeSession.v1", JSON.stringify(outOfRangeIndex));
+
+    expect(load()).toBeNull();
+
+    const wrongOrderLength = practice([first()]);
+    required(wrongOrderLength.items[0]).order = [0, 1];
+    store.set("fst.activeSession.v1", JSON.stringify(wrongOrderLength));
+
+    expect(load()).toBeNull();
+
+    const threeOption = required(
+      questions.find((entry) => entry.de.o.length === 3),
+    );
+    const badOrderOption = practice([threeOption]);
+    required(badOrderOption.items[0]).order = [0, 1, 3];
+    store.set("fst.activeSession.v1", JSON.stringify(badOrderOption));
+
+    expect(load()).toBeNull();
+
+    const badChosenOption = practice([threeOption]);
+    required(badChosenOption.items[0]).chosen = [3];
+    store.set("fst.activeSession.v1", JSON.stringify(badChosenOption));
+
+    expect(load()).toBeNull();
+  });
 });
 
 describe(nextStep, () => {

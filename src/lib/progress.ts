@@ -77,10 +77,10 @@ function parse<Schema extends zod.ZodMiniType>(
 function judge(questionId: string, chosen: Choice): boolean {
   const entry = ANSWER_KEY.get(questionId);
   if (entry === undefined) {
-    throw new ValidationError(`unknown question ${questionId}`);
+    throw new ValidationError("unknown question");
   }
   if (chosen.some((option) => option >= entry.de.o.length)) {
-    throw new ValidationError(`no such option in ${questionId}`);
+    throw new ValidationError("no such option");
   }
   return isRight(entry, chosen);
 }
@@ -267,7 +267,10 @@ function discardSession(
         ? {
             ...session,
             finishedAt: now.toISOString(),
-            durationMs: now.getTime() - Date.parse(session.startedAt),
+            durationMs: Math.max(
+              0,
+              now.getTime() - Date.parse(session.startedAt),
+            ),
           }
         : session,
     ),
