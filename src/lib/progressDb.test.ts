@@ -28,4 +28,23 @@ describe(decode, () => {
     expect(error).toBeInstanceOf(ValidationError);
     expect(error).not.toBeInstanceOf(zod.core.$ZodError);
   });
+
+  test("clamps legacy negative session durations when decoding v1 records", () => {
+    const stored = {
+      ...EMPTY_PROGRESS,
+      sessions: [
+        {
+          id: 1,
+          mode: "practice",
+          focus: "smart",
+          questionCount: 1,
+          startedAt: "2026-10-31T10:00:00.000Z",
+          finishedAt: "2026-10-31T10:00:00.000Z",
+          durationMs: -250,
+        },
+      ],
+    };
+
+    expect(decode(stored).sessions[0]?.durationMs).toBe(0);
+  });
 });

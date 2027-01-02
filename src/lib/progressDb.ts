@@ -3,7 +3,7 @@
 // overwrite each other's answers, and a change that throws writes nothing.
 import { EMPTY_PROGRESS, parse } from "./progress.ts";
 import type { Change } from "./progress.ts";
-import { progressSchema } from "./schemas.ts";
+import { legacyProgressSchema } from "./schemas.ts";
 import type { Progress } from "./schemas.ts";
 
 const DB_NAME = "fuehrerscheintest";
@@ -60,7 +60,9 @@ async function database(): Promise<IDBDatabase> {
 }
 
 function decode(stored: unknown): Progress {
-  return stored === undefined ? EMPTY_PROGRESS : parse(progressSchema, stored);
+  return stored === undefined
+    ? EMPTY_PROGRESS
+    : parse(legacyProgressSchema, stored);
 }
 
 /**

@@ -9,7 +9,7 @@ import {
   startSession,
 } from "./progress.ts";
 import type { Backup, Progress } from "./schemas.ts";
-import { rightOf, wrongOf } from "./testing.ts";
+import { required, rightOf, wrongOf } from "./testing.ts";
 
 const AT = new Date(Date.UTC(2026, 9, 31, 10, 0, 0));
 
@@ -68,6 +68,13 @@ test("judges imported answers again instead of trusting the file", () => {
   });
 
   expect(fromBackup(tampered).answers[0]?.correct).toBe(false);
+});
+
+test("clamps legacy negative session durations when importing a v1 backup", () => {
+  const legacy = structuredClone(toBackup(sample(), AT));
+  required(legacy.progress.sessions[0]).durationMs = -250;
+
+  expect(fromBackup(legacy).sessions[0]?.durationMs).toBe(0);
 });
 
 test.each([

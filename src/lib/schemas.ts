@@ -13,21 +13,19 @@ const MIN_POINTS = 2;
 const MAX_POINTS = 5;
 const text = zod.string();
 const atLeastZero = zod.minimum(0);
-const atLeastOne = zod.minimum(1);
 const count = zod.int().check(atLeastZero);
-const positiveInt = zod.int().check(atLeastOne);
+const positiveInt = zod.int().check(zod.minimum(1));
 const duration = zod.number().check(atLeastZero);
+const clamp = zod.transform((value: number) => Math.max(0, value));
+const legacyDuration = zod.nullable(zod.pipe(zod.int(), clamp));
 const isoDateTimeSchema = zod.iso.datetime();
-
-const optionIndexSchema = zod
-  .int()
-  .check(atLeastZero, zod.maximum(LAST_OPTION));
+const optionIndex = zod.int().check(atLeastZero, zod.maximum(LAST_OPTION));
 
 /**
  * Chosen options as catalogue indices, each at most once and in ascending
  * order; empty when nothing is chosen.
  */
-const choiceSchema = zod.array(optionIndexSchema).check(
+const choiceSchema = zod.array(optionIndex).check(
   zod.maxLength(OPTION_COUNT),
   zod.refine(
     (indices) =>
@@ -109,7 +107,6 @@ type Settings = zod.infer<typeof settingsSchema>;
 const settingsPatchSchema = zod.partial(settingsSchema);
 type SettingsPatch = zod.infer<typeof settingsPatchSchema>;
 
-/** A session as stored; open sessions have no `finishedAt` yet. */
 const storedSessionSchema = zod.strictObject({
   id: positiveInt,
   mode: modeSchema,
@@ -194,15 +191,18 @@ const progressSchema = zod.strictObject({
   settings: settingsPatchSchema,
   sessions: zod.array(storedSessionSchema),
   answers: zod.array(storedAnswerSchema),
-  /**
-   * The next session id. Ids are never reused, even after a reset or import,
-   * so a session still open in another tab cannot write into a newer one.
-   */
+  /** Never reused, so a session open in another tab cannot write into a newer one. */
   nextSessionId: zod.optional(positiveInt),
 });
 type Progress = zod.infer<typeof progressSchema>;
 
-/** An exported backup file. */
+const legacySession = zod.extend(storedSessionSchema, {
+  durationMs: legacyDuration,
+});
+const legacyProgressSchema = zod.extend(progressSchema, {
+  sessions: zod.array(legacySession),
+});
+
 const backupSchema = zod.strictObject({
   app: zod.literal("fuehrerscheintest"),
   exportedAt: isoDateTimeSchema,
@@ -210,7 +210,11 @@ const backupSchema = zod.strictObject({
 });
 type Backup = zod.infer<typeof backupSchema>;
 
-const itemOrderSchema = zod.array(optionIndexSchema).check(
+const legacyBackupSchema = zod.extend(backupSchema, {
+  progress: legacyProgressSchema,
+});
+
+const itemOrderSchema = zod.array(optionIndex).check(
   zod.minLength(MIN_OPTIONS),
   zod.maxLength(OPTION_COUNT),
   zod.refine(
@@ -265,6 +269,8 @@ export {
   catalogueSchema,
   finishInputSchema,
   isoDateSchema,
+  legacyBackupSchema,
+  legacyProgressSchema,
   progressSchema,
   settingsPatchSchema,
   startSessionInputSchema,

@@ -8,6 +8,8 @@ import {
   backupSchema,
   catalogueSchema,
   finishInputSchema,
+  legacyBackupSchema,
+  legacyProgressSchema,
   progressSchema,
   settingsPatchSchema,
   startSessionInputSchema,
@@ -194,6 +196,38 @@ describe("range and active session bounds", () => {
     required(badAnswerTime.answers[0]).timeMs = -1;
 
     expect(progressSchema.safeParse(badAnswerTime).success).toBe(false);
+  });
+
+  test("clamps legacy negative session durations while preserving strict checks", () => {
+    const legacyProgress = sampleProgress();
+    required(legacyProgress.sessions[0]).durationMs = -500;
+
+    expect(progressSchema.safeParse(legacyProgress).success).toBe(false);
+    expect(legacyProgressSchema.parse(legacyProgress)).toStrictEqual({
+      ...legacyProgress,
+      sessions: [{ ...required(legacyProgress.sessions[0]), durationMs: 0 }],
+    });
+
+    const legacyBackup = { ...sampleBackup(), progress: legacyProgress };
+
+    expect(backupSchema.safeParse(legacyBackup).success).toBe(false);
+    expect(legacyBackupSchema.parse(legacyBackup)).toStrictEqual({
+      ...legacyBackup,
+      progress: {
+        ...legacyProgress,
+        sessions: [{ ...required(legacyProgress.sessions[0]), durationMs: 0 }],
+      },
+    });
+  });
+
+  test("keeps strict integer and key checks on legacy progress schemas", () => {
+    const legacyProgress = sampleProgress();
+    required(legacyProgress.sessions[0]).durationMs = -1.5;
+
+    expect(legacyProgressSchema.safeParse(legacyProgress).success).toBe(false);
+    expect(
+      legacyProgressSchema.safeParse({ ...sampleProgress(), extra: 1 }).success,
+    ).toBe(false);
   });
 
   test("rejects empty items, invalid order bounds and out-of-range index", () => {
