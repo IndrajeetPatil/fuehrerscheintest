@@ -19,8 +19,9 @@ Each answer records its `id`, `sessionId`, `questionId` (`G001…` or `B001…`)
 `position`, `chosen` option indexes (0–3, ascending; empty when unanswered),
 `correct`, `retry` (a second practice try), `timeMs`, and `answeredAt`.
 
-The document is validated with `progressSchema` (`src/lib/schemas.ts`) every
-time it is read, and timestamps are ISO 8601 in UTC. Answer ids are one more
+The document is validated with `legacyProgressSchema` (`src/lib/schemas.ts`,
+clamping historical negative `durationMs` values to `0`) every time it is
+read, and timestamps are ISO 8601 in UTC. Answer ids are one more
 than the highest in use. Session ids come from `nextSessionId` and are never
 reused: after a reset or import, a session still open in another tab fails
 with "unknown session" instead of writing into a newer session with the same

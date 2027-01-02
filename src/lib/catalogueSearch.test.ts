@@ -1,7 +1,11 @@
 import { describe, expect, test } from "vite-plus/test";
 
 import { questions } from "./catalogue.ts";
-import { fold, searchCatalogue } from "./catalogueSearch.ts";
+import {
+  fold,
+  masteryFilterSchema,
+  searchCatalogue,
+} from "./catalogueSearch.ts";
 import { statOf } from "./testing.ts";
 
 function ids(query: string): string[] {
@@ -55,5 +59,17 @@ describe(searchCatalogue, () => {
         (entry) => entry.id,
       ),
     ).toStrictEqual(["G001"]);
+  });
+
+  test("validates mastery filter options with Zod", () => {
+    for (const option of masteryFilterSchema.options) {
+      expect(masteryFilterSchema.safeParse(option)).toStrictEqual({
+        success: true,
+        data: option,
+      });
+    }
+
+    expect(masteryFilterSchema.safeParse("unknown").success).toBe(false);
+    expect(masteryFilterSchema.safeParse("").success).toBe(false);
   });
 });

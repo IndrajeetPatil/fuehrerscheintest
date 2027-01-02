@@ -1,7 +1,9 @@
 // Searching and filtering the catalogue view.
+import { z as zod } from "zod/mini";
+
 import { topicName } from "./catalogue.ts";
 import { masteryOf } from "./mastery.ts";
-import type { Mastery, Stats } from "./mastery.ts";
+import type { Stats } from "./mastery.ts";
 import type { Question } from "./schemas.ts";
 
 /**
@@ -37,9 +39,18 @@ function matches(entry: Question, needle: string, byId: boolean): boolean {
   return byId ? fold(entry.id) === needle : haystack(entry).includes(needle);
 }
 
+const masteryFilterSchema = zod.enum([
+  "all",
+  "mastered",
+  "once",
+  "missed",
+  "new",
+]);
+type MasteryFilter = zod.infer<typeof masteryFilterSchema>;
+
 interface CatalogueFilter {
   query: string;
-  mastery: Mastery | "all";
+  mastery: MasteryFilter;
 }
 
 /**
@@ -65,5 +76,5 @@ function searchCatalogue(
   );
 }
 
-export { fold, searchCatalogue };
+export { fold, masteryFilterSchema, searchCatalogue };
 export type { CatalogueFilter };

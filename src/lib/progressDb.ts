@@ -1,9 +1,9 @@
 // Keeps the progress document in IndexedDB. Each change reads, transforms and
 // writes the document in one readwrite transaction, so two open tabs cannot
 // overwrite each other's answers, and a change that throws writes nothing.
-import { EMPTY_PROGRESS } from "./progress.ts";
+import { EMPTY_PROGRESS, parse } from "./progress.ts";
 import type { Change } from "./progress.ts";
-import { progressSchema } from "./schemas.ts";
+import { legacyProgressSchema } from "./schemas.ts";
 import type { Progress } from "./schemas.ts";
 
 const DB_NAME = "fuehrerscheintest";
@@ -60,7 +60,9 @@ async function database(): Promise<IDBDatabase> {
 }
 
 function decode(stored: unknown): Progress {
-  return stored === undefined ? EMPTY_PROGRESS : progressSchema.parse(stored);
+  return stored === undefined
+    ? EMPTY_PROGRESS
+    : parse(legacyProgressSchema, stored);
 }
 
 /**
@@ -108,4 +110,4 @@ async function changeProgress<Result>(
   return next.result;
 }
 
-export { changeProgress, readProgress };
+export { changeProgress, decode, readProgress };

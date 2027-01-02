@@ -1,6 +1,6 @@
 // State of the session in progress: option order, answers, flags, timing and
 // the practice retry queue. Pure transitions, persisted to localStorage.
-import { isRight, toggleOption } from "./catalogue.ts";
+import { isRight, questionsById, toggleOption } from "./catalogue.ts";
 import { EXAM, optionOrder } from "./quiz.ts";
 import type { Rng } from "./quiz.ts";
 import { activeSessionSchema } from "./schemas.ts";
@@ -84,7 +84,7 @@ interface NewSession {
  * @returns The new session at its first question.
  */
 function createSession(options: NewSession): ActiveSession {
-  const { now = Date.now(), rng = Math.random } = options;
+  const { now = Date.now(), rng = Math.random, shuffleOptions } = options;
   return {
     id: options.id,
     mode: options.mode,
@@ -92,12 +92,7 @@ function createSession(options: NewSession): ActiveSession {
     startedAt: now,
     deadline: options.mode === "exam" ? now + EXAM.minutes * MINUTE_MS : null,
     items: options.questions.map((entry) =>
-      newItem({
-        entry,
-        shuffleOptions: options.shuffleOptions,
-        rng,
-        retry: false,
-      }),
+      newItem({ entry, shuffleOptions, rng, retry: false }),
     ),
     index: 0,
     shownAt: now,
@@ -161,16 +156,8 @@ function withRetry(
 ): Item[] {
   const items = [...session.items];
   const at = Math.min(session.index + 1 + RETRY_GAP, items.length);
-  items.splice(
-    at,
-    0,
-    newItem({
-      entry: options.question,
-      shuffleOptions: options.shuffleOptions,
-      rng,
-      retry: true,
-    }),
-  );
+  const { question: entry, shuffleOptions } = options;
+  items.splice(at, 0, newItem({ entry, shuffleOptions, rng, retry: true }));
   return items;
 }
 
@@ -262,6 +249,16 @@ function save(session: ActiveSession | null): void {
   }
 }
 
+function validItem(item: Item): boolean {
+  const optionCount = questionsById.get(item.qid)?.de.o.length;
+  return (
+    optionCount !== undefined &&
+    item.order.length === optionCount &&
+    item.order.every((option) => option < optionCount) &&
+    item.chosen.every((option) => option < optionCount)
+  );
+}
+
 /**
  * Restores the session in progress, ignoring anything malformed.
  * @returns The saved session, or null.
@@ -273,7 +270,9 @@ function load(): ActiveSession | null {
   }
   try {
     const parsed = activeSessionSchema.safeParse(JSON.parse(raw));
-    return parsed.success ? parsed.data : null;
+    return parsed.success && parsed.data.items.every(validItem)
+      ? parsed.data
+      : null;
   } catch {
     return null;
   }

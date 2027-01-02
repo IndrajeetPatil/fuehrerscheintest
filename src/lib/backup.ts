@@ -7,7 +7,7 @@ import {
   nextSessionId,
   parse,
 } from "./progress.ts";
-import { backupSchema } from "./schemas.ts";
+import { legacyBackupSchema } from "./schemas.ts";
 import type { Backup, Progress } from "./schemas.ts";
 
 function toBackup(progress: Progress, now: Date = new Date()): Backup {
@@ -18,7 +18,7 @@ function requireKnownSessions(progress: Progress): void {
   const ids = new Set(progress.sessions.map((session) => session.id));
   const orphan = progress.answers.find((answer) => !ids.has(answer.sessionId));
   if (orphan !== undefined) {
-    throw new ValidationError(`answer ${orphan.id} has no session`);
+    throw new ValidationError("answer has no session");
   }
 }
 
@@ -30,7 +30,7 @@ function requireKnownSessions(progress: Progress): void {
  */
 function fromBackup(value: unknown): Progress {
   // Parsing returns fresh objects, so they can be corrected in place.
-  const { progress } = parse(backupSchema, value);
+  const { progress } = parse(legacyBackupSchema, value);
   requireKnownSessions(progress);
   for (const answer of progress.answers) {
     answer.correct = judge(answer.questionId, answer.chosen);
